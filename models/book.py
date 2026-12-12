@@ -24,7 +24,7 @@ class Book:
         if self.year <= 0:
             raise ValidationError('Некоректный год')
         if self.total_copies < 0:
-            raise ValidationError('Количество книг не может быть ниже 0')
+           raise ValidationError('Количество книг не может быть ниже 0')
         if self.available_copies > self.total_copies:
             raise ValidationError('Доступных книг не должно быть больше общего количества')
         if self.available_copies < 0:
