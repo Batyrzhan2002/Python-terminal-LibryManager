@@ -95,11 +95,57 @@ class TestReader(unittest.TestCase):
             email = 'Batyrzhan@icloud.com',
             phone = '87784244057',
             registered_at = '2020-02-20',
-            is_blocked = False,
+            is_blocked = False
         )
 
         # Проверка: сохранения полей
         self.assertEqual(reader.id, 1)
         self.assertEqual(reader.name, 'Тогаев Батыржан Уткирович')
         self.assertEqual(reader.is_blocked, False)
-        
+
+
+    def test_empty_name(self):
+        with self.assertRaises(ValidationError):
+            reader = Reader(
+                id = 1,
+                name = '',
+                email = 'Batyrzhan@icloud.com',
+                phone = '87784244057',
+                registered_at = '2020-02-20',
+                is_blocked = False
+            )
+
+
+    def test_invalid_email(self):
+        with self.assertRaises(ValidationError):
+            reader = Reader(
+                id = 1,
+                name = 'Батыржан Тогаев',
+                email = 'Batyrzhanicloud.com',
+                phone = '87784244057',
+                registered_at = '2020-02-20',
+                is_blocked = False
+            )
+
+
+    def test_invalid_date_format(self):
+        with self.assertRaises(ValidationError):
+            reader = Reader(
+                id = 1,
+                name = 'Батыржан Тогаев',
+                email = 'Batyrzhani@cloud.com',
+                phone = '87784244057',
+                registered_at = '2020,02,20',
+                is_blocked = False
+            )
+
+
+    def test_default_is_blocked(self):
+        reader = Reader(
+            id = 1,
+            name = 'Батыржан Тогаев',
+            email = 'Batyrzhan@icloud.com',
+            phone = '87784244057',
+            registered_at = '2020-02-20'
+        )
+        self.assertFalse(reader.is_blocked)

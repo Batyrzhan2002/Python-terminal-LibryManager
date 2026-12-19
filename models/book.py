@@ -20,12 +20,12 @@ class Book:
         if not self.author:
             raise ValidationError('Автор не должен быть пустым')
         if len(self.isbn) != 13:
-            raise ValidationError('Некоректный isbn')
+            raise ValidationError('Некорректный isbn')
         if self.year <= 0:
-            raise ValidationError('Некоректный год')
+            raise ValidationError('Некорректный год')
         if self.total_copies < 0:
            raise ValidationError('Количество книг не может быть ниже 0')
-        if self.available_copies > self.total_copies:
-            raise ValidationError('Доступных книг не должно быть больше общего количества')
         if self.available_copies < 0:
             raise ValidationError('Количество доступных книг не может быть отрицательным')
+        if self.available_copies > self.total_copies:
+            raise ValidationError('Доступных книг не должно быть больше общего количества')
