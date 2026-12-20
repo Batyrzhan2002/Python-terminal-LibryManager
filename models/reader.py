@@ -13,7 +13,7 @@ class Reader:
 
     def __post_init__(self):
         if self.id <= 0:
-            raise ValidationError('ID должно больше 0')
+            raise ValidationError('ID читателя должен больше 0')
         if not self.name:
             raise ValidationError('ФИО не должно быть пустым')
         if '@' not in self.email:

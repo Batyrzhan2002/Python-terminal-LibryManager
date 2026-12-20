@@ -14,7 +14,7 @@ class Book:
 
     def __post_init__(self):
         if self.id <= 0:
-            raise ValidationError('ID должно больше 0')
+            raise ValidationError('ID книги должен больше 0')
         if not self.title:
             raise ValidationError('Название не должно быть пустым')
         if not self.author:

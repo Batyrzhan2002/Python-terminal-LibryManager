@@ -1,6 +1,7 @@
 import unittest
 from models.book import Book
 from models.reader import Reader
+from models.issue import Issue
 from exceptions import ValidationError
 
 
@@ -86,9 +87,9 @@ class TestBook(unittest.TestCase):
 
 
 class TestReader(unittest.TestCase):
-    # Тест для проверки валидности создание книги
+    # Тест для проверки валидности создание читателя
     def test_create_valid_reader(self):
-        # Подготовка: создаём валидную книгу
+        # Подготовка: создаём валидного читателя
         reader = Reader(
             id = 1,
             name = 'Тогаев Батыржан Уткирович',
@@ -104,6 +105,7 @@ class TestReader(unittest.TestCase):
         self.assertEqual(reader.is_blocked, False)
 
 
+    # Тест для проверки пустого name. При пустом значений выдается ошибка
     def test_empty_name(self):
         with self.assertRaises(ValidationError):
             reader = Reader(
@@ -116,6 +118,7 @@ class TestReader(unittest.TestCase):
             )
 
 
+    # Тест для проверки корректного email c '@'
     def test_invalid_email(self):
         with self.assertRaises(ValidationError):
             reader = Reader(
@@ -128,6 +131,7 @@ class TestReader(unittest.TestCase):
             )
 
 
+    # Тест для проверки корректной даты
     def test_invalid_date_format(self):
         with self.assertRaises(ValidationError):
             reader = Reader(
@@ -140,6 +144,7 @@ class TestReader(unittest.TestCase):
             )
 
 
+    # Тест для проверки корректного статуса 
     def test_default_is_blocked(self):
         reader = Reader(
             id = 1,
@@ -149,3 +154,27 @@ class TestReader(unittest.TestCase):
             registered_at = '2020-02-20'
         )
         self.assertFalse(reader.is_blocked)
+
+
+class TestIssue(unittest.TestCase):
+    # Тест для проверки валидности создание выдачи
+    def test_create_valid_issue(self):
+        # Подготовка: создаём валидную выдачу
+        issue = Issue(
+            id = 1,
+            book_id = 1,
+            reader_id = 1,
+            issued_at = '2026-12-20',
+            due_at = '2027-01-03',
+            returned_at = None,
+            status = 'active',
+        )
+
+        # Проверка: сохранения полей
+        self.assertEqual(issue.id, 1)
+        self.assertEqual(issue.book_id, 1)
+        self.assertEqual(issue.reader_id, 1)
+        self.assertEqual(issue.issued_at, '2026-12-20')
+        self.assertEqual(issue.due_at, '2027-01-03')
+        self.assertEqual(issue.returned_at, None)
+        self.assertEqual(issue.status, 'active')
