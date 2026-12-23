@@ -178,3 +178,20 @@ class TestIssue(unittest.TestCase):
         self.assertEqual(issue.due_at, '2027-01-03')
         self.assertEqual(issue.returned_at, None)
         self.assertEqual(issue.status, 'active')
+
+    
+    def test_invalid_due_at(self):
+        # Подготовка: создаём невалидную выдачу
+        with self.assertRaises(ValidationError):
+            issue = Issue(
+                id = 1,
+                book_id = 1,
+                reader_id = 1,
+                issued_at = '2026-12-20',
+                due_at = '2027-12-25',
+                returned_at = None,
+                status = 'active',
+            )
+    
+            # Проверка: сохранения полей
+            self.assertEqual(issue.due_at, '2027-01-03')
